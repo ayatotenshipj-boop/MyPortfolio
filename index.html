@@ -2,8 +2,10 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/x-icon" href="/portfolio/favicon.ico" sizes="32x32" />
-    <link rel="apple-touch-icon" href="/portfolio/apple-touch-icon.png" />
+    <!-- SVG primeiro (nítido, preferido); .ico = fallback p/ navegadores legados -->
+    <link rel="icon" type="image/svg+xml" href="/MyPortfolio/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/MyPortfolio/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/MyPortfolio/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#2D4BCC" />
 
@@ -18,26 +20,34 @@
       property="og:description"
       content="Portfolio de cybersecurity — Blue Team, análise de ameaças e ferramentas de segurança."
     />
-    <meta property="og:image" content="/MyPortfolio/images/banner.webp" />
+    <meta property="og:image" content="https://ayatotenshipj-boop.github.io/MyPortfolio/images/banner.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="AyatoTENSHI · The Blue Rose" />
     <meta
       name="twitter:description"
       content="Portfolio de cybersecurity — Blue Team, análise de ameaças e ferramentas de segurança."
     />
-    <meta name="twitter:image" content="/MyPortfolio/images/banner.webp" />
+    <meta name="twitter:image" content="https://ayatotenshipj-boop.github.io/MyPortfolio/images/banner.webp" />
 
     <!-- Fontes: JetBrains Mono (display/labels) + Space Grotesk (body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Preload do CSS de fontes — prioriza o fetch p/ reduzir CLS no wordmark
+         (mono). woff2 do gstatic tem hash instável; preload do stylesheet é o
+         caminho robusto: dispara a fonte cedo sem URL frágil. -->
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+    />
     <link
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
 
     <title>AyatoTENSHI · The Blue Rose</title>
-    <script type="module" crossorigin src="/MyPortfolio/assets/index-D1nwtvAC.js"></script>
-    <link rel="stylesheet" crossorigin href="/MyPortfolio/assets/index-DtjMXLW2.css">
+    <script type="module" crossorigin src="/MyPortfolio/assets/index-Ccji8bD3.js"></script>
+    <link rel="stylesheet" crossorigin href="/MyPortfolio/assets/index-5jwFNKcW.css">
   </head>
   <body>
     <div id="root"></div>

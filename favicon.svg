@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Favicon AyatoTENSHI — marca "A" electric sobre o abyss. Vetorial:
+       nítido em qualquer tamanho, alto contraste no tab (não some como a arte). -->
+  <defs>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A8C8FF"/>
+      <stop offset="55%" stop-color="#5B8CFF"/>
+      <stop offset="100%" stop-color="#2D4BCC"/>
+    </linearGradient>
+  </defs>
+  <!-- fundo: abyss com leve borda electric (lê como "sistema") -->
+  <rect x="1" y="1" width="30" height="30" rx="7" fill="#0D0F1A" stroke="#1A1F3D" stroke-width="1.5"/>
+  <!-- "A" monograma — duas pernas + travessão, pontas redondas -->
+  <g fill="none" stroke="url(#a)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 7 L9 25"/>
+    <path d="M16 7 L23 25"/>
+    <path d="M11.6 19 H20.4"/>
+  </g>
+  <!-- diamante-acento (rosa azul) no canto -->
+  <rect x="23.2" y="7.2" width="3.4" height="3.4" rx="0.6" fill="#5B8CFF" transform="rotate(45 24.9 8.9)"/>
+</svg>
