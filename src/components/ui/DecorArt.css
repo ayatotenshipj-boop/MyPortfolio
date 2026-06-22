@@ -1,0 +1,112 @@
+/* Arte decorativa Mostima — sempre fundo, blend screen, sutil.
+   Escolha de blend: screen. Sobre o quase-preto --color-abyss (#050609),
+   screen clareia → a arte "flutua" como brilho etéreo. overlay viraria
+   multiply nas sombras e engoliria a arte no fundo escuro (ver LESSONS.md). */
+.decor-art {
+  position: absolute;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* Presença da personagem no hero — à direita, recortada verticalmente.
+   Entrada suave de opacidade no load (1.2s ease-out). */
+/* HERO — papel de FEATURE: imagem inteira, centralizada no meio do site,
+   tratamento frio e etéreo, bordas dissolvendo + desvanecência na base. */
+.decor-art--hero {
+  /* Caixa FULL (ponta a ponta) e simétrica. Sem `right/bottom`/`auto` —
+     em <img> isso usa a largura intrínseca e descentraliza. Com top/left 0 +
+     width/height 100%, contain escala a imagem ao máximo, encaixando nas
+     extremidades (landscape → toca esquerda+direita), inteira e centrada. */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  opacity: 0.12;
+  /* frio e etéreo: satura levemente o azul + micro-desfoque sonhador */
+  filter: saturate(1.15) contrast(1.02) brightness(1.02) blur(0.4px);
+  /* máscara ampla (não corta as extremidades) + desvanecência na base */
+  -webkit-mask-image: radial-gradient(115% 95% at 50% 50%, #000 62%, transparent 99%),
+    linear-gradient(to bottom, #000 50%, transparent 97%);
+  mask-image: radial-gradient(115% 95% at 50% 50%, #000 62%, transparent 99%),
+    linear-gradient(to bottom, #000 50%, transparent 97%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  animation: decor-hero-in 1.4s var(--ease-out) both;
+}
+
+@keyframes decor-hero-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 0.12;
+    transform: scale(1);
+  }
+}
+
+/* Banner full-bleed atrás de uma seção. object-position intencional p/ manter
+   o foco da arte (parte superior/rosto) visível ao recortar. */
+.decor-art--section {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 35%;
+  opacity: 0.11;
+  /* scale dá folga p/ o translate da paralaxe não revelar borda transparente */
+  transform: translate3d(0, var(--py, 0), 0) scale(1.06);
+  -webkit-mask-image: radial-gradient(120% 100% at 70% 50%, #000, transparent 75%);
+  mask-image: radial-gradient(120% 100% at 70% 50%, #000, transparent 75%);
+}
+
+/* Enfeite de canto (normal*) — acento no topo direito, tamanho LIMITADO por
+   largura (clamp) com altura automática: aspecto preservado, nunca gigante. */
+.decor-art--corner {
+  top: 0;
+  right: 0;
+  width: clamp(150px, 22vw, 280px);
+  height: auto;
+  opacity: 0.15;
+  transform: translate3d(0, var(--py, 0), 0);
+  -webkit-mask-image: linear-gradient(to bottom left, #000 25%, transparent);
+  mask-image: linear-gradient(to bottom left, #000 25%, transparent);
+}
+
+/* Detalhe pequeno (small*) — preciso, ≤120px, raio do design system.
+   Bordas desvanecem (mask) p/ não virar uma foto colada. */
+.decor-art--detail {
+  top: 1.8rem;
+  right: 1.8rem;
+  width: 104px;
+  height: auto;
+  opacity: 0.24;
+  border-radius: 10px;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(120% 120% at 70% 30%, #000 55%, transparent);
+  mask-image: radial-gradient(120% 120% at 70% 30%, #000 55%, transparent);
+}
+
+@media (max-width: 720px) {
+  .decor-art--hero {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.1;
+    animation-name: none;
+  }
+  .decor-art--corner {
+    width: clamp(120px, 34vw, 200px);
+    opacity: 0.12;
+  }
+  .decor-art--detail {
+    width: 84px;
+    top: 1.2rem;
+    right: 1.2rem;
+  }
+}

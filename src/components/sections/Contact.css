@@ -1,0 +1,97 @@
+.contact__links {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+  max-width: 720px;
+}
+
+.contact__link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 1.4rem;
+  background: var(--color-night);
+  border: 1px solid var(--color-shadow);
+  border-radius: 10px;
+  transition: box-shadow 0.3s var(--ease-out), border-color 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+
+.contact__link:hover {
+  box-shadow: 0 0 20px #2d4bcc40;
+  border-color: var(--color-electric);
+  transform: translateY(-2px);
+}
+
+/* Ícone em círculo — "button-in-button" do design system. */
+.contact__icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-shadow);
+  color: var(--color-electric);
+  transition: background 0.3s var(--ease-out), color 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out);
+}
+
+.contact__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.contact__link:hover .contact__icon {
+  background: var(--color-cobalt);
+  color: var(--color-frost);
+  box-shadow: 0 0 14px #2d4bcc66;
+}
+
+.contact__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.contact__label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-frost);
+  font-size: 1rem;
+}
+
+.contact__handle {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-electric);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Placeholders (LinkedIn / CV) — presentes mas inativos. */
+.contact__link--soon {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.contact__link--soon:hover {
+  box-shadow: none;
+  border-color: var(--color-shadow);
+  transform: none;
+}
+
+.contact__link--soon:hover .contact__icon {
+  background: var(--color-shadow);
+  color: var(--color-electric);
+  box-shadow: none;
+}
+
+@media (max-width: 720px) {
+  .contact__links {
+    grid-template-columns: 1fr;
+  }
+}

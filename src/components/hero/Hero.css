@@ -1,0 +1,280 @@
+.hero {
+  position: relative;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: var(--color-abyss);
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* Indicador de disponibilidade — pílula com ponto pulsante. */
+.hero__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--color-frost);
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--color-veil);
+  border: 1px solid var(--color-shadow);
+}
+
+.hero__status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-electric);
+  box-shadow: 0 0 8px var(--color-electric);
+  animation: status-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* Wordmark empilhado — AyatoTENSHI. Presença máxima, duas vozes:
+   "Ayato" em degradê frio, "TENSHI" em outline electric (peso de assinatura). */
+.hero__name {
+  display: flex;
+  flex-direction: column;
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--track-tight);
+  line-height: 0.86;
+  margin-top: 0.9rem;
+}
+
+.hero__name-top {
+  font-size: var(--text-hero);
+  background: linear-gradient(
+    180deg,
+    var(--color-frost) 0%,
+    var(--color-mist) 45%,
+    var(--color-electric) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 38px #5b8cff33;
+}
+
+/* "TENSHI" — letras vazadas (outline), tracking aberto: lê como selo/assinatura. */
+.hero__name-bot {
+  font-size: calc(var(--text-hero) * 0.62);
+  letter-spacing: 0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-electric);
+  text-shadow: 0 0 24px #5b8cff55;
+  padding-left: 0.12em;
+}
+
+.hero__tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  color: var(--color-electric);
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  margin-top: 0.5rem;
+}
+
+/* marca diamante antes da tagline — pequeno toque de rosa azul */
+.hero__tagline::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: var(--color-electric);
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px var(--color-electric);
+}
+
+/* bloco pitch — barra de acento à esquerda dá estrutura aos dois textos */
+.hero__pitch {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--color-cobalt);
+  border-image: linear-gradient(
+      to bottom,
+      var(--color-electric),
+      transparent
+    )
+    1;
+}
+
+.hero__sub {
+  color: var(--color-frost);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  max-width: 38ch;
+}
+
+.hero__sub--muted {
+  color: var(--color-mist);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  opacity: 0.6;
+  max-width: 46ch;
+}
+
+/* CTAs do hero — botão primário cobalto + fantasma. */
+.hero__cta {
+  display: flex;
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: 0.7rem 1.3rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: box-shadow 0.3s var(--ease-out), border-color 0.3s var(--ease-out),
+    background 0.3s var(--ease-out), transform 0.3s var(--ease-out),
+    color 0.3s var(--ease-out);
+}
+
+.btn--primary {
+  background: var(--color-cobalt);
+  color: var(--color-frost);
+  box-shadow: 0 0 20px #2d4bcc40;
+}
+
+.btn--primary:hover {
+  background: var(--color-electric);
+  color: var(--color-abyss);
+  box-shadow: 0 0 28px #5b8cff66;
+  transform: translateY(-2px);
+}
+
+.btn--ghost {
+  color: var(--color-frost);
+  border-color: var(--color-shadow);
+  background: transparent;
+}
+
+.btn--ghost:hover {
+  border-color: var(--color-electric);
+  box-shadow: 0 0 18px #2d4bcc40;
+  transform: translateY(-2px);
+}
+
+.btn__icon {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.btn--primary:hover .btn__icon {
+  transform: translateX(3px);
+}
+
+.hero__terminal {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Indicador de scroll — base do hero, linha que desce em loop. */
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 1.6rem;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-mist);
+  opacity: 0.6;
+  transition: opacity 0.3s var(--ease-out);
+}
+
+.hero__scroll:hover {
+  opacity: 1;
+  color: var(--color-electric);
+}
+
+.hero__scroll-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.hero__scroll-line {
+  position: relative;
+  width: 1px;
+  height: 36px;
+  background: var(--color-shadow);
+  overflow: hidden;
+}
+
+/* Pulso de luz descendo a linha. */
+.hero__scroll-line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 40%;
+  background: linear-gradient(to bottom, transparent, var(--color-electric));
+  animation: scroll-trail 2s ease-in-out infinite;
+}
+
+@keyframes scroll-trail {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(250%);
+  }
+}
+
+@media (max-width: 880px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding: 5rem 1.5rem;
+  }
+
+  .hero__terminal {
+    justify-content: flex-start;
+  }
+}

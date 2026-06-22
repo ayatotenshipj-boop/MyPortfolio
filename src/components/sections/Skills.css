@@ -1,0 +1,63 @@
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+}
+
+.skills__cat {
+  padding: 1.6rem;
+  background: var(--color-night);
+  border: 1px solid var(--color-shadow);
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 #5b8cff14;
+  transition: box-shadow 0.3s var(--ease-out), border-color 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+
+.skills__cat:hover {
+  box-shadow: 0 0 20px #2d4bcc40;
+  border-color: var(--color-electric);
+  transform: translateY(-2px);
+}
+
+.skills__cat-title {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--color-electric);
+  margin-bottom: 1.2rem;
+}
+
+/* Chips — sem nível numérico, agrupados por categoria. */
+.skills__chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skills__chip {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-mist);
+  padding: 0.35rem 0.7rem;
+  background: var(--color-shadow);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition: color 0.3s var(--ease-out), border-color 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out), transform 0.3s var(--ease-out),
+    background 0.3s var(--ease-out);
+}
+
+.skills__chip:hover {
+  color: var(--color-frost);
+  border-color: var(--color-electric);
+  background: var(--color-night);
+  box-shadow: 0 0 14px #2d4bcc40;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 720px) {
+  .skills__grid {
+    grid-template-columns: 1fr;
+  }
+}

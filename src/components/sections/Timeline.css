@@ -1,0 +1,72 @@
+.timeline {
+  list-style: none;
+  position: relative;
+  margin-left: 8px;
+  padding-left: 2rem;
+  border-left: 1px solid var(--color-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.timeline__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.timeline__marker {
+  position: absolute;
+  left: calc(-2rem - 6px);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-shadow);
+  border: 2px solid var(--color-abyss);
+}
+
+/* Em progresso — destaque vivo, pulso lento. */
+.timeline__item--progress .timeline__marker {
+  background: var(--color-electric);
+  box-shadow: 0 0 12px var(--color-electric);
+  animation: timeline-pulse 3s ease-in-out infinite;
+}
+
+.timeline__item--next .timeline__marker {
+  background: var(--color-cobalt);
+}
+
+@keyframes timeline-pulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.timeline__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.timeline__status {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-electric);
+  opacity: 0.85;
+}
+
+.timeline__item--future .timeline__status {
+  color: var(--color-mist);
+  opacity: 0.5;
+}
+
+.timeline__name {
+  color: var(--color-frost);
+  font-size: 1.05rem;
+}

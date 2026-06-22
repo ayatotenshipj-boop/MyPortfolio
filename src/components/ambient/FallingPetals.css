@@ -1,0 +1,43 @@
+/* Camada ambiente — pétalas caindo sobre toda a página. Em frente ao
+   conteúdo mas faint e sem captura de eventos (neve passa "na frente"). */
+.petals {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.petal {
+  position: absolute;
+  top: -8%;
+  display: block;
+  opacity: 0;
+  filter: drop-shadow(0 0 4px #5b8cff55);
+  animation-name: petal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.petal svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--op);
+  }
+  90% {
+    opacity: var(--op);
+  }
+  100% {
+    transform: translate3d(var(--drift), 112vh, 0) rotate(var(--spin));
+    opacity: 0;
+  }
+}

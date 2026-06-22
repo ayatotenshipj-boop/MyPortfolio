@@ -1,0 +1,71 @@
+/* Layout compartilhado das seções de conteúdo. */
+
+.section {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+}
+
+/* Seções com arte decorativa de fundo: recorta o sangramento e mantém
+   todo o conteúdo acima da arte (que vive em z-index 0). */
+.section--art {
+  overflow: hidden;
+}
+
+.section--art > *:not(.decor-art) {
+  position: relative;
+  z-index: 1;
+}
+
+.section__index {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--color-electric);
+}
+
+/* Traço-kicker antes do índice — assinatura visual. */
+.section__index::before {
+  content: '';
+  width: 1.6rem;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-electric));
+}
+
+.section__title {
+  position: relative;
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  margin: 0.6rem 0 2.5rem;
+  letter-spacing: var(--track-snug);
+  line-height: var(--lh-snug);
+  padding-bottom: 0.9rem;
+}
+
+/* Divisor temático sob o título — hairline em degradê. */
+.section__title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 64px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--color-electric),
+    var(--color-cobalt) 60%,
+    transparent
+  );
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 4rem 1.2rem;
+  }
+}

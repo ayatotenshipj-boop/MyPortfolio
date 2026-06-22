@@ -1,0 +1,20 @@
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+}
+
+/* ScrollReveal wrapper precisa esticar p/ os cards ficarem da mesma altura. */
+.projects__grid > * {
+  display: flex;
+}
+
+.projects__grid > * > .project-card {
+  width: 100%;
+}
+
+@media (max-width: 720px) {
+  .projects__grid {
+    grid-template-columns: 1fr;
+  }
+}

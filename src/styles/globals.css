@@ -1,0 +1,81 @@
+/* ───────────────────────────────────────────────────────────
+   Mostima Design System — base global
+   Reset leve + defaults da página. Estilos de componente vivem
+   junto de cada componente nas próximas fases.
+   ─────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Offset das âncoras p/ não sumirem sob a navbar fixa. */
+  scroll-padding-top: 5rem;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--color-abyss);
+  color: var(--color-mist);
+  font-family: var(--font-body);
+  font-weight: var(--weight-regular);
+  font-size: var(--text-base);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  color: var(--color-frost);
+  font-weight: var(--weight-bold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--track-snug);
+}
+
+a {
+  color: var(--color-electric);
+  text-decoration: none;
+  transition: color 0.3s var(--ease-out);
+}
+
+/* Acessibilidade: respeita quem pediu menos movimento.
+   Mata pulsos, deriva de partículas, reveals e blink. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+a:hover {
+  color: var(--color-frost);
+}
+
+/* Foco visível por teclado — anel azul frio do design system.
+   Só :focus-visible p/ não mostrar no clique de mouse. */
+:focus-visible {
+  outline: 2px solid var(--color-electric);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+code,
+kbd,
+samp {
+  font-family: var(--font-mono);
+}

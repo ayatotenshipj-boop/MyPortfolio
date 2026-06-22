@@ -1,0 +1,180 @@
+.about__intro {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+/* Operator-card — ficha da Mostima (estilo Arknights). Moldura retangular,
+   glow cobalto, hairline electric, brilho diagonal frio, ticks de canto e
+   label mono. Presença real, não um retratinho perdido. */
+.about__operator {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.about__operator-frame {
+  position: relative;
+  width: 152px;
+  height: 190px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--color-night);
+  border: 1px solid var(--color-shadow);
+  box-shadow: 0 0 28px #2d4bcc40, inset 0 0 0 1px #5b8cff1f;
+  transition: box-shadow 0.4s var(--ease-out), border-color 0.4s var(--ease-out);
+}
+
+.about__operator-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  opacity: 0.95;
+  /* frio: satura o azul do robe, leve contraste — arte, não foto */
+  filter: saturate(1.15) contrast(1.06) brightness(0.97);
+}
+
+/* brilho diagonal + scrim inferior p/ assentar o label */
+.about__operator-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(155deg, transparent 38%, #2d4bcc24 100%),
+    linear-gradient(to top, #050609cc, transparent 42%);
+}
+
+/* ticks de canto — moldura de "ficha técnica" */
+.about__operator-frame::before,
+.about__operator-frame::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--color-electric);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.about__operator-frame::before {
+  top: 7px;
+  left: 7px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.about__operator-frame::after {
+  bottom: 7px;
+  right: 7px;
+  border-left: none;
+  border-top: none;
+}
+
+.about__operator-tag {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-electric);
+}
+
+/* a seção respira: ao passar o mouse no bloco, a ficha acende */
+.about__intro:hover .about__operator-frame {
+  border-color: var(--color-electric);
+  box-shadow: 0 0 36px #2d4bcc66, inset 0 0 0 1px #5b8cff3a;
+}
+
+.about__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.about__lead {
+  max-width: 60ch;
+  color: var(--color-mist);
+  font-size: var(--text-md);
+  line-height: var(--lh-body);
+}
+
+.about__lead--muted {
+  font-size: 0.98rem;
+  opacity: 0.62;
+}
+
+.about__tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.2rem;
+}
+
+.about__tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--color-frost);
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--color-veil);
+  border: 1px solid var(--color-shadow);
+}
+
+@media (max-width: 560px) {
+  .about__intro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.about__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.about__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.4rem 1.2rem;
+  background: var(--color-night);
+  border: 1px solid var(--color-shadow);
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 #5b8cff14;
+  transition: box-shadow 0.3s var(--ease-out), border-color 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+
+.about__stat-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-frost);
+}
+
+.about__stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: var(--color-electric);
+}
+
+.about__stat:hover {
+  box-shadow: 0 0 20px #2d4bcc40;
+  border-color: var(--color-electric);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 720px) {
+  .about__stats {
+    grid-template-columns: 1fr;
+  }
+}

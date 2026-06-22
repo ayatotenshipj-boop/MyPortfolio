@@ -1,0 +1,125 @@
+.terminal {
+  width: 100%;
+  max-width: 540px;
+  background: var(--color-night);
+  border: 1px solid var(--color-shadow);
+  border-radius: 10px;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.65;
+  box-shadow: 0 0 32px #2d4bcc20, inset 0 1px 0 #5b8cff14;
+  transition: box-shadow 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+}
+
+.terminal:hover {
+  border-color: var(--color-electric);
+  box-shadow: 0 0 32px #2d4bcc40;
+}
+
+.terminal__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--color-abyss);
+  border-bottom: 1px solid var(--color-shadow);
+}
+
+.terminal__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-shadow);
+}
+
+.terminal__title {
+  margin-left: auto;
+  color: var(--color-frost);
+  opacity: 0.6;
+  font-size: 0.72rem;
+}
+
+.terminal__body {
+  padding: 18px 20px;
+  height: 300px;
+  overflow-y: auto;
+  color: var(--color-mist);
+}
+
+.terminal__boot {
+  color: var(--color-electric);
+  opacity: 0.7;
+  font-size: 0.78rem;
+  margin-bottom: 4px;
+}
+
+.terminal__hint {
+  color: var(--color-frost);
+  opacity: 0.5;
+  margin-bottom: 12px;
+  font-size: 0.8rem;
+}
+
+.terminal__kbd {
+  color: var(--color-electric);
+  background: var(--color-shadow);
+  padding: 0.05em 0.4em;
+  border-radius: 4px;
+  opacity: 0.9;
+}
+
+.terminal__line {
+  display: flex;
+  gap: 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.7;
+}
+
+.terminal__line--out {
+  color: var(--color-mist);
+  opacity: 0.85;
+}
+
+.terminal__prompt {
+  color: var(--color-electric);
+  flex-shrink: 0;
+}
+
+.terminal__input {
+  align-items: center;
+}
+
+.terminal__input input {
+  flex: 0 0 auto;
+  min-width: 1ch;
+  max-width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--color-frost);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  caret-color: transparent; /* caret real escondido — usamos o bloco piscante */
+}
+
+/* Cursor piscando real */
+.terminal__cursor {
+  width: 8px;
+  height: 1.05em;
+  background: var(--color-electric);
+  margin-left: -4px;
+  animation: terminal-blink 1s step-end infinite;
+}
+
+@keyframes terminal-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}

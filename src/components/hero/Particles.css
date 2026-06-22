@@ -1,0 +1,67 @@
+.particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--color-electric);
+  filter: blur(1px);
+  box-shadow: 0 0 6px var(--color-electric);
+  opacity: 0; /* o keyframe controla — começa invisível */
+  animation-name: particle-float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  /* sem will-change fixo — 20 elementos animando direto já é barato p/ a GPU
+     e will-change permanente em vários nós só gasta memória. */
+}
+
+/* Deriva lenta individual (--dx/--dy) + cintilar suave (--max-op).
+   Poeira suspensa, sem trajetória óbvia. */
+@keyframes particle-float {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: calc(var(--max-op) * 0.4);
+  }
+  50% {
+    transform: translate3d(var(--dx), var(--dy), 0);
+    opacity: var(--max-op);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: calc(var(--max-op) * 0.4);
+  }
+}
+
+/* Vaga-lumes — apagados a maior parte do ciclo, com um flash breve e brilhante. */
+.firefly {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--color-frost);
+  box-shadow: 0 0 8px 2px var(--color-electric), 0 0 16px 4px #2d4bcc66;
+  opacity: 0;
+  animation-name: firefly-flash;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes firefly-flash {
+  0%,
+  82%,
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  88% {
+    opacity: 0.9;
+    transform: scale(1.15);
+  }
+  94% {
+    opacity: 0.15;
+    transform: scale(0.9);
+  }
+}

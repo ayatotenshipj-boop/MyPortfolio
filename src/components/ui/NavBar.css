@@ -1,0 +1,77 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: color-mix(in srgb, var(--color-abyss) 80%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-shadow);
+}
+
+.navbar__brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  color: var(--color-frost);
+  transition: text-shadow 0.3s var(--ease-out);
+}
+
+.navbar__brand-accent {
+  color: var(--color-electric);
+}
+
+.navbar__brand:hover {
+  text-shadow: 0 0 14px #5b8cff66;
+}
+
+.navbar__brand-dot {
+  color: var(--color-electric);
+}
+
+.navbar__links {
+  display: flex;
+  gap: 1.4rem;
+  list-style: none;
+}
+
+.navbar__links a {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--color-mist);
+  opacity: 0.75;
+  transition: color 0.3s var(--ease-out), opacity 0.3s var(--ease-out);
+}
+
+.navbar__links a:hover {
+  color: var(--color-electric);
+  opacity: 1;
+}
+
+/* Seção atual (scrollspy) — acende como o glow da rosa azul. */
+.navbar__links a.is-active {
+  color: var(--color-frost);
+  opacity: 1;
+  text-shadow: 0 0 12px #5b8cff66;
+}
+
+@media (max-width: 720px) {
+  .navbar {
+    padding: 0.8rem 1.2rem;
+  }
+
+  .navbar__links {
+    gap: 0.9rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .navbar__links a {
+    font-size: 0.74rem;
+  }
+}

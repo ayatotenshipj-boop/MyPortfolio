@@ -1,0 +1,53 @@
+/* ───────────────────────────────────────────────────────────
+   Mostima Design System — tokens
+   Fonte única de verdade da paleta e tipografia.
+   Sempre referenciar via var(--*). Nunca colar hex cru em componentes.
+   Detalhes e regras: .claude/skills/mostima-design/SKILL.md
+   ─────────────────────────────────────────────────────────── */
+
+:root {
+  /* Paleta — gradação de profundidade (fundo → superfície)
+     e gradação de brilho azul (accent → texto) */
+  --color-abyss: #050609; /* fundo principal — quase preto, leve azul */
+  --color-night: #0d0f1a; /* superfícies / cards */
+  --color-shadow: #1a1f3d; /* borders / hover states */
+  --color-cobalt: #2d4bcc; /* accent primário — o robe da Mostima */
+  --color-electric: #5b8cff; /* glow / destaques ativos */
+  --color-frost: #a8c8ff; /* títulos / texto primário */
+  --color-mist: #d4e8ff; /* texto secundário */
+  --color-veil: #ffffff0a; /* superfícies translúcidas (alpha ~4%) */
+
+  /* Tipografia — famílias */
+  --font-display: 'JetBrains Mono', monospace; /* headings — assinatura */
+  --font-body: 'Space Grotesk', sans-serif; /* corpo — grotesca com caráter */
+  --font-mono: 'JetBrains Mono', monospace; /* labels / badges / terminal */
+
+  /* Escala modular — Major Third (1.25), base ~17px, fluida via clamp().
+     Detalhes e quando usar cada degrau: mostima-design/SKILL.md */
+  --text-xs: 0.64rem; /* badges, micro-labels */
+  --text-sm: 0.8rem; /* labels, kickers, terminal, legendas */
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem); /* corpo 16–17px */
+  --text-md: clamp(1.1rem, 1rem + 0.4vw, 1.25rem); /* h3 / sub de card */
+  --text-lg: clamp(1.3rem, 1.1rem + 0.7vw, 1.5625rem); /* destaques */
+  --text-2xl: clamp(1.8rem, 1.4rem + 1.8vw, 2.44rem); /* h2 seção */
+  --text-hero: clamp(3.2rem, 1.5rem + 8vw, 6.5rem); /* h1 hero */
+
+  /* Line-heights — apertado em títulos, arejado no corpo */
+  --lh-tight: 0.95;
+  --lh-snug: 1.1;
+  --lh-body: 1.6;
+
+  /* Pesos */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  /* Tracking — negativo nos títulos, positivo nos labels mono em caixa alta */
+  --track-tight: -0.04em;
+  --track-snug: -0.02em;
+  --track-label: 0.12em;
+
+  /* Curvas de movimento — suaves, com peso. Nada de bounce.
+     ease-out: entradas/hovers (desacelera macio). */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
